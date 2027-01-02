@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network Security Configuration for HCH Remote.
+  - Public internet endpoints (updates, store, privacy policy) strictly require HTTPS (no cleartext).
+  - System trust anchors only (user-installed CAs are ignored in release builds).
+  - Note: Android network_security_config.xml does not support RFC1918 IP CIDR wildcards (192.168.*, 10.*),
+    so base-config permits cleartext strictly for local Smart TV protocols (Roku ECP :8060, Sony IRCC :80,
+    UPnP/DIAL XML, Cast eureka_info :8008, LG ws:// :3000, LocalMediaServer). All outgoing TV calls are
+    enforced in Kotlin via LanUtils.isPrivateIpv4() so no cleartext leaves the private LAN.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Enforce HTTPS strictly for known public domains -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">github.com</domain>
+        <domain includeSubdomains="true">githubusercontent.com</domain>
+        <domain includeSubdomains="true">play.google.com</domain>
+        <domain includeSubdomains="true">google.com</domain>
+        <domain includeSubdomains="true">hch.vn</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
